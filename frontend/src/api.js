@@ -163,6 +163,10 @@ export async function apiRequest(endpoint, options = {}, token = null) {
   const [path, queryString] = endpoint.split("?");
   const queryParams = new URLSearchParams(queryString || "");
 
+  if (!supabase) {
+    throw new Error("Backend server is not responding and Supabase is not configured.");
+  }
+
   try {
     // ── 1. Auth endpoints ──────────────────────────────────────────────────
 
@@ -207,7 +211,7 @@ export async function apiRequest(endpoint, options = {}, token = null) {
         target_id: user.id,
         details: JSON.stringify({ email: user.email, role: user.role }),
         created_at: new Date().toISOString(),
-      }).catch(() => {});
+      }).catch(() => { });
 
       return session;
     }
